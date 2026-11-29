@@ -1,0 +1,5 @@
+2026-11-29 01:09:15 | INFO    | run | command : python.exe -m src...import_automorph
+2026-11-29 01:09:15 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 01:09:15 | INFO    | run | git     : 5f1aee5 (uncommitted changes)
+2026-11-29 01:09:15 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 01:09:16 | INFO    | stage8.import_automorph | 4 images with AutoMorph features ({'disease_pool': 2, 'healthy_train': 2}); disc found in 25.0%

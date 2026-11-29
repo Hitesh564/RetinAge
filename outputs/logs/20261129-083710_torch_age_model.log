@@ -1,0 +1,6 @@
+2026-11-29 08:37:10 | INFO    | run | command : python.exe -m src...torch_age_model --config C:\Users\hites\Desktop\Retinal\configs\config.yaml --check
+2026-11-29 08:37:10 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:37:10 | INFO    | run | git     : 5f1aee5 (uncommitted changes)
+2026-11-29 08:37:10 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 08:37:39 | INFO    | retfound | RETFound loaded (294 tensors; ignored missing none; unexpected none)
+2026-11-29 08:37:51 | INFO    | stage4.torch_age_model | Folded model == pipeline.predict on 10 images (max |diff| 6.88e-06 years)

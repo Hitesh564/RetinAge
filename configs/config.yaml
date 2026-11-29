@@ -1,0 +1,72 @@
+# Single source of truth for every path and hyper-parameter.
+# Relative paths are resolved against the project root (the folder that contains configs/).
+# For another machine (e.g. the university GPU server) create a small file with
+#   inherit: config.yaml
+# and override only what differs (usually data_root / output_root).
+
+data_root: Data
+output_root: outputs
+
+odir:
+  enabled: true
+  annotations: ODIR-5K/data.xlsx
+  image_dir: "ODIR-5K/Training Images"
+
+brset:
+  enabled: true
+  labels: BRSET/brazilian-ophthalmological-1.0.2/label_brset.csv
+  image_dir: BRSET/brazilian-ophthalmological-1.0.2/fundus_photos
+  image_ext: .jpg
+
+age: {min: 1, max: 99}
+
+splits:
+  seed: 42
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  age_bins: [0, 30, 50, 70, 120]
+  min_stratum_patients: 10
+
+retfound:
+  hf_repo_id: YukunZhou/RETFound_mae_natureCFP
+  hf_filename: RETFound_mae_natureCFP.pth
+  weights_path: null        # set to a local .pth to skip the Hugging Face download
+
+embeddings:
+  image_size: 224
+  batch_size: 64
+  num_workers: 2
+  flip_tta: true
+  chunk_size: 500           # images per resumable part (~15 min on the laptop CPU)
+
+ridge:
+  alphas: [0.1, 1, 10, 100, 1000, 3000, 10000, 30000, 100000]
+  cv_folds: 5
+
+# Approach C: RETFound with the last blocks unfrozen. Linear probe first (ridge head from frozen
+# features), then fine-tune (LP-FT). Trained on healthy_train, early stopping on healthy_val MAE.
+finetune:
+  unfreeze_blocks: 4          # last 4 of 24 transformer blocks
+  epochs: 15
+  patience: 4                 # early stopping on healthy_val MAE
+  batch_size: 32
+  lr_head: 1.0e-4
+  lr_backbone: 1.0e-5
+  weight_decay: 0.05
+  warmup_epochs: 1
+  huber_delta: 5.0            # years; Huber loss ~ L1 for large errors
+  num_workers: 8
+  augment: {hflip: true, rotate_deg: 10, scale: [0.95, 1.05], brightness: 0.1, contrast: 0.1}
+
+automorph:
+  repo_dir: third_party/AutoMorph   # git clone of github.com/rmaphoh/AutoMorph (not committed)
+  batch_size: 500
+  single_model: true        # laptop CPU: vessel + artery/vein use the first network of their ensembles
+                            # (disc/cup keeps its full ensemble); see automorph_posix_launcher.py
+  overlap_features: true    # single-core steps (disc crop, M3) of batch N run while batch N+1's networks run
+  feature_workers: 2        # batches whose single-core steps may run at the same time
+  healthy_train_first: 800  # normative reference needs ~800; then healthy_test, disease pool, rest of healthy_train
+  stop_at: "2026-11-29 20:30"  # no NEW batch after this time (re-read before each batch; null = run all)
+
+occlusion: {window: 32, stride: 16, blur_kernel: 31, n_images: 150}

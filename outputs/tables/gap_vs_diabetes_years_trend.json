@@ -1,0 +1,9 @@
+{
+  "model": "corrected_gap ~ dm_years + age (patient-clustered SE)",
+  "n_images": 1773,
+  "n_patients": 964,
+  "effect_per_10_years": 0.8813004894366081,
+  "ci_low": 0.4216435002737038,
+  "ci_high": 1.3409574785995124,
+  "p": 0.0001713867066301325
+}

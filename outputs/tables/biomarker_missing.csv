@@ -1,0 +1,13 @@
+,missing_pct,expected_with_aging
+Fractal_dimension,0.0,down
+Vessel_density,0.0,down
+Artery_Average_width,0.0,down
+Vein_Average_width,0.0,up/stable
+Artery_Distance_tortuosity,0.0,up
+Vein_Distance_tortuosity,0.0,up
+Artery_Tortuosity_density,0.0,up
+CRAE_Knudtson_zone_b,75.0,down
+CRVE_Knudtson_zone_b,75.0,up
+AVR_Knudtson_zone_b,50.0,down
+Artery_Fractal_dimension,0.0,down
+CDR_vertical,50.0,up (glaucoma control)

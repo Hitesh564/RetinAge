@@ -1,0 +1,26 @@
+2026-11-29 08:38:25 | INFO    | run | command : python.exe -m src...run_automorph_local --config C:\Users\hites\Desktop\Retinal\configs\config.yaml --batches pilot all
+2026-11-29 08:38:25 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:38:25 | INFO    | run | git     : 5f1aee5 (uncommitted changes)
+2026-11-29 08:38:25 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 08:38:25 | INFO    | stage7.automorph_local | pilot: 50 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\pilot
+2026-11-29 08:38:31 | INFO    | stage7.automorph_local |   resolution         6 s
+2026-11-29 08:38:32 | INFO    | stage7.automorph_local |   data_dirs          0 s
+2026-11-29 08:39:06 | INFO    | stage7.automorph_local |   M0_preprocess      35 s
+2026-11-29 08:39:07 | INFO    | stage7.automorph_local |   M1_skip            49 M0 images -> Results/M1/Good_quality (quality model skipped)
+2026-11-29 08:39:07 | INFO    | stage7.automorph_local |   M1_skip            0 s
+2026-11-29 08:43:43 | INFO    | stage7.automorph_local |   M2_vessel          276 s
+2026-11-29 08:49:36 | INFO    | stage7.automorph_local |   M2_artery_vein     353 s
+2026-11-29 08:54:49 | INFO    | stage7.automorph_local |   M2_disc_cup        314 s
+2026-11-29 08:56:50 | INFO    | stage7.automorph_local |   M3_macular_whole   120 s
+2026-11-29 09:02:57 | INFO    | stage7.automorph_local |   M3_macular_zone_b  367 s
+2026-11-29 09:02:58 | INFO    | stage7.automorph_local |   merge_macular      Macular_Features.csv
+2026-11-29 09:02:58 | INFO    | stage7.automorph_local |   merge_macular      0 s
+2026-11-29 09:02:58 | WARNING | stage7.automorph_local | pilot: 1 of 50 images have no features (AutoMorph dropped them): ['2957_left']
+2026-11-29 09:02:58 | INFO    | stage7.automorph_local | pilot done: 49/50 images with features, 24.5 min (29.4 s/image)
+2026-11-29 09:03:01 | INFO    | stage7.automorph_local | batch_000: 500 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\batch_000
+2026-11-29 09:03:03 | INFO    | stage7.automorph_local |   resolution         2 s
+2026-11-29 09:03:03 | INFO    | stage7.automorph_local |   data_dirs          0 s
+2026-11-29 09:07:58 | INFO    | stage7.automorph_local |   M0_preprocess      294 s
+2026-11-29 09:08:00 | INFO    | stage7.automorph_local |   M1_skip            499 M0 images -> Results/M1/Good_quality (quality model skipped)
+2026-11-29 09:08:00 | INFO    | stage7.automorph_local |   M1_skip            3 s
+2026-11-29 09:46:17 | INFO    | stage7.automorph_local |   M2_vessel          2296 s

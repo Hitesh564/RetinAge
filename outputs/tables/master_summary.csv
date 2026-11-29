@@ -1,0 +1,4 @@
+,images,patients,quality_ok,healthy_images,healthy_patients,htn,dm,age_mean
+brset,10820,5649,9857,2318,1281,3320,2579,57.7
+odir,7000,3500,6565,2058,1056,206,2256,57.9
+total,17820,9149,16422,4376,2337,3526,4835,57.7

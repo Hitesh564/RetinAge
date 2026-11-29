@@ -1,0 +1,5 @@
+2026-11-29 08:38:20 | INFO    | run | command : python.exe -m src...prepare_automorph_batches --config C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:38:20 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:38:21 | INFO    | run | git     : 5f1aee5 (uncommitted changes)
+2026-11-29 08:38:21 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 08:38:22 | INFO    | stage7.automorph_batches | 15769 images in 32 batches of 500 (+ pilot of 50) -> C:\Users\hites\Desktop\Retinal\outputs\automorph\batches

@@ -1,0 +1,22 @@
+{
+  "fitted_on": "healthy_val",
+  "n_fit": 653,
+  "slope_a": -0.36251174975942474,
+  "intercept_b": 18.673250949106865,
+  "healthy_test": {
+    "n": 648,
+    "pearson_r_gap_age_before": -0.6045827906288589,
+    "p_before": 7.851638879058072e-66,
+    "pearson_r_gap_age_after": 0.0006156473589548384,
+    "p_after": 0.9875203443190341,
+    "corrected_gap_mean": 0.3610440329634514,
+    "corrected_gap_sd": 7.486323195573187,
+    "normal_range": [
+      -14.673193463323445,
+      14.673193463323445
+    ],
+    "corrected_mae": 5.755900793512864
+  },
+  "check_abs_r_after_lt": 0.05,
+  "check_passed": true
+}

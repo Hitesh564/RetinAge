@@ -1,0 +1,258 @@
+{
+  "generated": "2026-11-29 12:29",
+  "dataset": {
+    "brset": {
+      "images": 10820,
+      "patients": 5649,
+      "quality_ok": 9857,
+      "healthy_images": 2318,
+      "healthy_patients": 1281
+    },
+    "odir": {
+      "images": 7000,
+      "patients": 3500,
+      "quality_ok": 6565,
+      "healthy_images": 2058,
+      "healthy_patients": 1056
+    },
+    "total": {
+      "images": 17820,
+      "patients": 9149,
+      "quality_ok": 16422,
+      "healthy_images": 4376,
+      "healthy_patients": 2337
+    }
+  },
+  "splits": {
+    "disease_pool": {
+      "images": 12046,
+      "patients": 6414
+    },
+    "excluded_quality": {
+      "images": 1398,
+      "patients": 1062
+    },
+    "healthy_test": {
+      "images": 648,
+      "patients": 351
+    },
+    "healthy_train": {
+      "images": 3075,
+      "patients": 1635
+    },
+    "healthy_val": {
+      "images": 653,
+      "patients": 351
+    }
+  },
+  "age_model": {
+    "test_mae": 6.83,
+    "test_r2": 0.641,
+    "test_n": 648,
+    "test_pearson_r": 0.801,
+    "train_oof_mae": 6.37,
+    "best_alpha": 1000.0,
+    "features": 1024
+  },
+  "bias": {
+    "r_before": -0.605,
+    "r_after": 0.001,
+    "gap_sd": 7.49,
+    "normal_range": [
+      -14.67,
+      14.67
+    ]
+  },
+  "groups": [
+    {
+      "group": "Healthy test (reference)",
+      "n_images": 648,
+      "n_patients": 351,
+      "mean_gap": 0.36,
+      "ci": [
+        -0.44,
+        1.11
+      ],
+      "adj_diff": null,
+      "adj_ci": [
+        null,
+        null
+      ],
+      "adj_p_bh": null
+    },
+    {
+      "group": "Hypertension",
+      "n_images": 3194,
+      "n_patients": 1756,
+      "mean_gap": 0.8,
+      "ci": [
+        0.45,
+        1.07
+      ],
+      "adj_diff": 3.11,
+      "adj_ci": [
+        2.22,
+        4.0
+      ],
+      "adj_p_bh": 1.2296366092249639e-11
+    },
+    {
+      "group": "Diabetes",
+      "n_images": 4567,
+      "n_patients": 2410,
+      "mean_gap": 2.35,
+      "ci": [
+        2.07,
+        2.61
+      ],
+      "adj_diff": 2.67,
+      "adj_ci": [
+        1.85,
+        3.49
+      ],
+      "adj_p_bh": 3.30056789124874e-10
+    },
+    {
+      "group": "Hypertension + diabetes",
+      "n_images": 1263,
+      "n_patients": 692,
+      "mean_gap": 1.94,
+      "ci": [
+        1.37,
+        2.4
+      ],
+      "adj_diff": 4.51,
+      "adj_ci": [
+        3.52,
+        5.5
+      ],
+      "adj_p_bh": 1.4350142059347994e-18
+    },
+    {
+      "group": "Hypertension only",
+      "n_images": 1931,
+      "n_patients": 1066,
+      "mean_gap": 0.05,
+      "ci": [
+        -0.34,
+        0.42
+      ],
+      "adj_diff": 2.07,
+      "adj_ci": [
+        1.12,
+        3.02
+      ],
+      "adj_p_bh": 2.110797734783609e-05
+    },
+    {
+      "group": "Diabetes only",
+      "n_images": 3304,
+      "n_patients": 1718,
+      "mean_gap": 2.51,
+      "ci": [
+        2.21,
+        2.84
+      ],
+      "adj_diff": 2.35,
+      "adj_ci": [
+        1.52,
+        3.19
+      ],
+      "adj_p_bh": 4.646578691934558e-08
+    },
+    {
+      "group": "DR grade 0",
+      "n_images": 6823,
+      "n_patients": 3752,
+      "mean_gap": 0.34,
+      "ci": [
+        0.17,
+        0.58
+      ],
+      "adj_diff": 2.19,
+      "adj_ci": [
+        1.22,
+        3.16
+      ],
+      "adj_p_bh": 1.0971031771489416e-05
+    },
+    {
+      "group": "DR grade 1",
+      "n_images": 108,
+      "n_patients": 78,
+      "mean_gap": 5.43,
+      "ci": [
+        4.21,
+        6.74
+      ],
+      "adj_diff": 6.77,
+      "adj_ci": [
+        5.11,
+        8.44
+      ],
+      "adj_p_bh": 4.037863032036779e-15
+    },
+    {
+      "group": "DR grade 2",
+      "n_images": 301,
+      "n_patients": 208,
+      "mean_gap": 4.35,
+      "ci": [
+        3.09,
+        5.19
+      ],
+      "adj_diff": 7.05,
+      "adj_ci": [
+        5.5,
+        8.6
+      ],
+      "adj_p_bh": 1.4350142059347994e-18
+    },
+    {
+      "group": "DR grade 3",
+      "n_images": 54,
+      "n_patients": 39,
+      "mean_gap": 4.65,
+      "ci": [
+        2.95,
+        7.32
+      ],
+      "adj_diff": 6.92,
+      "adj_ci": [
+        4.71,
+        9.13
+      ],
+      "adj_p_bh": 1.2116940574156227e-09
+    },
+    {
+      "group": "DR grade 4",
+      "n_images": 244,
+      "n_patients": 160,
+      "mean_gap": 5.61,
+      "ci": [
+        4.3,
+        6.91
+      ],
+      "adj_diff": 8.5,
+      "adj_ci": [
+        6.95,
+        10.06
+      ],
+      "adj_p_bh": 9.798961477613562e-26
+    }
+  ],
+  "dm_years": {
+    "effect_per_10_years": 0.881,
+    "ci_low": 0.422,
+    "ci_high": 1.341,
+    "n_images": 1773,
+    "p": 0.00017
+  },
+  "automorph": {
+    "batches_done": 1,
+    "images_with_features": 49,
+    "failed": 1
+  },
+  "explain": null,
+  "deletion": null
+}

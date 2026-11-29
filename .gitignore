@@ -1,6 +1,53 @@
+# Environments
 venv/
-data/
-__pycache__/
-.ipynb_checkpoints/
-*.pyc
+.venv/
 
+# Data (never committed; licence-restricted)
+/Data/
+/data/
+
+# Per-image tables derived from BRSET (PhysioNet Credentialed Health Data License, clause 3:
+# no sharing). Only aggregate tables/figures may be committed.
+outputs/tables/master_table.csv
+outputs/tables/age_predictions*.csv
+outputs/tables/gaps*.csv
+outputs/tables/gaps_biomarkers.csv
+outputs/tables/*_per_image*.csv
+# occlusion arrays contain image pixels
+outputs/explain/
+# report cards show patient images
+outputs/report_cards/
+
+# Large / regenerable outputs
+outputs/embeddings/
+outputs/embeddings_smoketest/
+outputs/models/
+outputs/automorph/
+*.pth
+*.npz
+
+# Local machine configs
+configs/server.yaml
+configs/local.yaml
+
+# Third-party clones (AutoMorph)
+third_party/
+
+# Python / tooling
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# OS
+desktop.ini
+Thumbs.db
+
+# Cluster job logs and transfer bundles
+/logs/
+outputs/transfer/
+*.tar
+
+# Claude Code local settings
+.claude/

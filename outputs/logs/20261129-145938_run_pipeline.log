@@ -1,0 +1,7 @@
+2026-11-29 14:59:38 | INFO    | run | command : python.exe -m src...run_pipeline --steps automorph explain
+2026-11-29 14:59:38 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 14:59:38 | INFO    | run | git     : 5f1aee5 (uncommitted changes)
+2026-11-29 14:59:38 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 14:59:38 | INFO    | run_pipeline | [run ] automorph_batches: -m src.vessels.prepare_automorph_batches --config C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 14:59:40 | INFO    | run_pipeline | [done] automorph_batches: exit 0 after 0.0 min
+2026-11-29 14:59:40 | INFO    | run_pipeline | [run ] automorph: -m src.vessels.run_automorph_local --config C:\Users\hites\Desktop\Retinal\configs\config.yaml --batches pilot all

@@ -1,0 +1,82 @@
+2026-11-29 03:26:13 | INFO    | run | command : python.exe -m src...run_pipeline --steps age_model automorph explain --wait-embeddings
+2026-11-29 03:26:13 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 03:26:13 | INFO    | run | git     : 5f1aee5 (uncommitted changes)
+2026-11-29 03:26:13 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 03:26:14 | INFO    | run_pipeline | Waiting for embeddings: 10/36 parts (next check in 5 min)
+2026-11-29 03:31:14 | INFO    | run_pipeline | Waiting for embeddings: 11/36 parts (next check in 5 min)
+2026-11-29 03:36:14 | INFO    | run_pipeline | Waiting for embeddings: 11/36 parts (next check in 5 min)
+2026-11-29 03:41:14 | INFO    | run_pipeline | Waiting for embeddings: 11/36 parts (next check in 5 min)
+2026-11-29 03:46:14 | INFO    | run_pipeline | Waiting for embeddings: 11/36 parts (next check in 5 min)
+2026-11-29 03:51:14 | INFO    | run_pipeline | Waiting for embeddings: 12/36 parts (next check in 5 min)
+2026-11-29 03:56:14 | INFO    | run_pipeline | Waiting for embeddings: 12/36 parts (next check in 5 min)
+2026-11-29 04:01:14 | INFO    | run_pipeline | Waiting for embeddings: 12/36 parts (next check in 5 min)
+2026-11-29 04:06:14 | INFO    | run_pipeline | Waiting for embeddings: 13/36 parts (next check in 5 min)
+2026-11-29 04:11:14 | INFO    | run_pipeline | Waiting for embeddings: 13/36 parts (next check in 5 min)
+2026-11-29 04:16:14 | INFO    | run_pipeline | Waiting for embeddings: 14/36 parts (next check in 5 min)
+2026-11-29 04:21:14 | INFO    | run_pipeline | Waiting for embeddings: 14/36 parts (next check in 5 min)
+2026-11-29 04:26:14 | INFO    | run_pipeline | Waiting for embeddings: 14/36 parts (next check in 5 min)
+2026-11-29 04:31:14 | INFO    | run_pipeline | Waiting for embeddings: 15/36 parts (next check in 5 min)
+2026-11-29 04:36:14 | INFO    | run_pipeline | Waiting for embeddings: 15/36 parts (next check in 5 min)
+2026-11-29 04:41:14 | INFO    | run_pipeline | Waiting for embeddings: 15/36 parts (next check in 5 min)
+2026-11-29 04:46:14 | INFO    | run_pipeline | Waiting for embeddings: 16/36 parts (next check in 5 min)
+2026-11-29 04:51:14 | INFO    | run_pipeline | Waiting for embeddings: 16/36 parts (next check in 5 min)
+2026-11-29 04:56:14 | INFO    | run_pipeline | Waiting for embeddings: 16/36 parts (next check in 5 min)
+2026-11-29 05:01:14 | INFO    | run_pipeline | Waiting for embeddings: 17/36 parts (next check in 5 min)
+2026-11-29 05:06:14 | INFO    | run_pipeline | Waiting for embeddings: 17/36 parts (next check in 5 min)
+2026-11-29 05:11:14 | INFO    | run_pipeline | Waiting for embeddings: 18/36 parts (next check in 5 min)
+2026-11-29 05:16:14 | INFO    | run_pipeline | Waiting for embeddings: 18/36 parts (next check in 5 min)
+2026-11-29 05:21:15 | INFO    | run_pipeline | Waiting for embeddings: 19/36 parts (next check in 5 min)
+2026-11-29 05:26:15 | INFO    | run_pipeline | Waiting for embeddings: 19/36 parts (next check in 5 min)
+2026-11-29 05:31:15 | INFO    | run_pipeline | Waiting for embeddings: 19/36 parts (next check in 5 min)
+2026-11-29 05:36:15 | INFO    | run_pipeline | Waiting for embeddings: 20/36 parts (next check in 5 min)
+2026-11-29 05:41:15 | INFO    | run_pipeline | Waiting for embeddings: 20/36 parts (next check in 5 min)
+2026-11-29 05:46:15 | INFO    | run_pipeline | Waiting for embeddings: 21/36 parts (next check in 5 min)
+2026-11-29 05:51:15 | INFO    | run_pipeline | Waiting for embeddings: 21/36 parts (next check in 5 min)
+2026-11-29 05:56:15 | INFO    | run_pipeline | Waiting for embeddings: 21/36 parts (next check in 5 min)
+2026-11-29 06:01:15 | INFO    | run_pipeline | Waiting for embeddings: 22/36 parts (next check in 5 min)
+2026-11-29 06:06:15 | INFO    | run_pipeline | Waiting for embeddings: 22/36 parts (next check in 5 min)
+2026-11-29 06:11:15 | INFO    | run_pipeline | Waiting for embeddings: 23/36 parts (next check in 5 min)
+2026-11-29 06:16:15 | INFO    | run_pipeline | Waiting for embeddings: 23/36 parts (next check in 5 min)
+2026-11-29 06:21:15 | INFO    | run_pipeline | Waiting for embeddings: 24/36 parts (next check in 5 min)
+2026-11-29 06:26:15 | INFO    | run_pipeline | Waiting for embeddings: 24/36 parts (next check in 5 min)
+2026-11-29 06:31:15 | INFO    | run_pipeline | Waiting for embeddings: 24/36 parts (next check in 5 min)
+2026-11-29 06:36:15 | INFO    | run_pipeline | Waiting for embeddings: 25/36 parts (next check in 5 min)
+2026-11-29 06:41:15 | INFO    | run_pipeline | Waiting for embeddings: 25/36 parts (next check in 5 min)
+2026-11-29 06:46:15 | INFO    | run_pipeline | Waiting for embeddings: 26/36 parts (next check in 5 min)
+2026-11-29 06:51:15 | INFO    | run_pipeline | Waiting for embeddings: 26/36 parts (next check in 5 min)
+2026-11-29 06:56:15 | INFO    | run_pipeline | Waiting for embeddings: 27/36 parts (next check in 5 min)
+2026-11-29 07:01:15 | INFO    | run_pipeline | Waiting for embeddings: 27/36 parts (next check in 5 min)
+2026-11-29 07:06:15 | INFO    | run_pipeline | Waiting for embeddings: 27/36 parts (next check in 5 min)
+2026-11-29 07:11:15 | INFO    | run_pipeline | Waiting for embeddings: 28/36 parts (next check in 5 min)
+2026-11-29 07:16:15 | INFO    | run_pipeline | Waiting for embeddings: 28/36 parts (next check in 5 min)
+2026-11-29 07:21:15 | INFO    | run_pipeline | Waiting for embeddings: 29/36 parts (next check in 5 min)
+2026-11-29 07:26:15 | INFO    | run_pipeline | Waiting for embeddings: 29/36 parts (next check in 5 min)
+2026-11-29 07:31:15 | INFO    | run_pipeline | Waiting for embeddings: 30/36 parts (next check in 5 min)
+2026-11-29 07:36:15 | INFO    | run_pipeline | Waiting for embeddings: 30/36 parts (next check in 5 min)
+2026-11-29 07:41:15 | INFO    | run_pipeline | Waiting for embeddings: 31/36 parts (next check in 5 min)
+2026-11-29 07:46:15 | INFO    | run_pipeline | Waiting for embeddings: 31/36 parts (next check in 5 min)
+2026-11-29 07:51:15 | INFO    | run_pipeline | Waiting for embeddings: 31/36 parts (next check in 5 min)
+2026-11-29 07:56:15 | INFO    | run_pipeline | Waiting for embeddings: 32/36 parts (next check in 5 min)
+2026-11-29 08:01:15 | INFO    | run_pipeline | Waiting for embeddings: 32/36 parts (next check in 5 min)
+2026-11-29 08:06:15 | INFO    | run_pipeline | Waiting for embeddings: 33/36 parts (next check in 5 min)
+2026-11-29 08:11:15 | INFO    | run_pipeline | Waiting for embeddings: 33/36 parts (next check in 5 min)
+2026-11-29 08:16:15 | INFO    | run_pipeline | Waiting for embeddings: 34/36 parts (next check in 5 min)
+2026-11-29 08:21:15 | INFO    | run_pipeline | Waiting for embeddings: 34/36 parts (next check in 5 min)
+2026-11-29 08:26:15 | INFO    | run_pipeline | Waiting for embeddings: 35/36 parts (next check in 5 min)
+2026-11-29 08:31:15 | INFO    | run_pipeline | Waiting for embeddings: 35/36 parts (next check in 5 min)
+2026-11-29 08:36:15 | INFO    | run_pipeline | Embeddings complete: 36/36 parts
+2026-11-29 08:36:15 | INFO    | run_pipeline | [run ] ridge: -m src.age_model.fit_ridge --config C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:36:54 | INFO    | run_pipeline | [done] ridge: exit 0 after 0.6 min
+2026-11-29 08:36:54 | INFO    | run_pipeline | [run ] torch_check: -m src.age_model.torch_age_model --config C:\Users\hites\Desktop\Retinal\configs\config.yaml --check
+2026-11-29 08:37:54 | INFO    | run_pipeline | [done] torch_check: exit 0 after 1.0 min
+2026-11-29 08:37:54 | INFO    | run_pipeline | [run ] bias: -m src.gap.bias_correction --config C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:38:03 | INFO    | run_pipeline | [done] bias: exit 0 after 0.2 min
+2026-11-29 08:38:03 | INFO    | run_pipeline | [run ] groups: -m src.analysis.disease_groups --config C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:38:12 | INFO    | run_pipeline | [done] groups: exit 0 after 0.2 min
+2026-11-29 08:38:13 | INFO    | run_pipeline | [run ] fairness: -m src.analysis.fairness --config C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:38:18 | INFO    | run_pipeline | [done] fairness: exit 0 after 0.1 min
+2026-11-29 08:38:18 | INFO    | run_pipeline | [run ] automorph_batches: -m src.vessels.prepare_automorph_batches --config C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:38:23 | INFO    | run_pipeline | [done] automorph_batches: exit 0 after 0.1 min
+2026-11-29 08:38:23 | INFO    | run_pipeline | [run ] automorph: -m src.vessels.run_automorph_local --config C:\Users\hites\Desktop\Retinal\configs\config.yaml --batches pilot all
+2026-11-29 09:59:02 | INFO    | run_pipeline | [FAIL] automorph: exit 1 after 80.7 min
+2026-11-29 09:59:02 | ERROR   | run_pipeline | Stopping: step 'automorph' failed (see its log in outputs/logs/)

@@ -1,0 +1,11 @@
+2026-11-29 08:36:34 | INFO    | run | command : python.exe -m src...fit_ridge --config C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:36:34 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 08:36:34 | INFO    | run | git     : 5f1aee5 (uncommitted changes)
+2026-11-29 08:36:34 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 08:36:34 | WARNING | stage4.ridge | 13 master-table rows have no usable embedding and are skipped
+2026-11-29 08:36:34 | INFO    | stage4.ridge | Fitting on healthy_train: 3072 images / 1634 patients
+2026-11-29 08:36:51 | INFO    | stage4.ridge | Best alpha 1000 (CV MAE 6.37 y)
+2026-11-29 08:36:53 | INFO    | stage4.ridge | healthy_train_oof  n= 3072  MAE 6.37  R² 0.678  mean error +0.02
+2026-11-29 08:36:53 | INFO    | stage4.ridge | healthy_val        n=  653  MAE 6.66  R² 0.654  mean error -0.32
+2026-11-29 08:36:53 | INFO    | stage4.ridge | healthy_test       n=  648  MAE 6.83  R² 0.641  mean error +0.08
+2026-11-29 08:36:53 | INFO    | stage4.ridge | disease_pool       n=12037  MAE 8.00  R² 0.529  mean error -1.43

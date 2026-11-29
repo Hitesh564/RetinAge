@@ -1,0 +1,9 @@
+# Copy to configs/server.yaml on the GPU machine and edit. Only overrides go here.
+inherit: config.yaml
+
+data_root: /path/on/server/Data
+output_root: /path/on/server/outputs
+
+embeddings:
+  batch_size: 128
+  num_workers: 8

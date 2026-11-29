@@ -1,0 +1,14 @@
+2026-11-29 12:24:45 | INFO    | run | command : python.exe -m src...run_automorph_local --config C:\Users\hites\Desktop\Retinal\configs\config.yaml --batches pilot all
+2026-11-29 12:24:45 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 12:24:45 | INFO    | run | git     : 5f1aee5 (uncommitted changes)
+2026-11-29 12:24:45 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 12:24:45 | INFO    | stage7.automorph_local | pilot: already done, skipping
+2026-11-29 12:24:45 | INFO    | stage7.automorph_local | batch_000: resuming after M2_vessel
+2026-11-29 12:24:45 | INFO    | stage7.automorph_local | batch_000: 500 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\batch_000
+2026-11-29 12:24:45 | INFO    | stage7.automorph_local |   resolution         (done before resume)
+2026-11-29 12:24:45 | INFO    | stage7.automorph_local |   data_dirs          (done before resume)
+2026-11-29 12:24:45 | INFO    | stage7.automorph_local |   M0_preprocess      (done before resume)
+2026-11-29 12:24:45 | INFO    | stage7.automorph_local |   M1_skip            (done before resume)
+2026-11-29 12:24:45 | INFO    | stage7.automorph_local |   M2_vessel          (done before resume)
+2026-11-29 13:33:37 | INFO    | stage7.automorph_local |   M2_artery_vein     4131 s
+2026-11-29 14:49:51 | INFO    | stage7.automorph_local |   M2_disc_cup        4574 s

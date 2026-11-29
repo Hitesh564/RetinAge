@@ -1,0 +1,19 @@
+2026-11-29 00:38:02 | INFO    | run | command : python.exe -m src...run_automorph_local --batches smoke
+2026-11-29 00:38:02 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 00:38:02 | INFO    | run | git     : 5f1aee5 (uncommitted changes)
+2026-11-29 00:38:02 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 00:38:02 | INFO    | stage7.automorph_local | smoke: 5 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\smoke
+2026-11-29 00:38:05 | INFO    | stage7.automorph_local |   resolution         2 s
+2026-11-29 00:38:05 | INFO    | stage7.automorph_local |   data_dirs          0 s
+2026-11-29 00:38:13 | INFO    | stage7.automorph_local |   M0_preprocess      8 s
+2026-11-29 00:38:14 | INFO    | stage7.automorph_local |   M1_skip            4 M0 images -> Results/M1/Good_quality (quality model skipped)
+2026-11-29 00:38:14 | INFO    | stage7.automorph_local |   M1_skip            0 s
+2026-11-29 00:46:07 | INFO    | stage7.automorph_local |   M2_vessel          473 s
+2026-11-29 00:59:04 | INFO    | stage7.automorph_local |   M2_artery_vein     778 s
+2026-11-29 01:02:55 | INFO    | stage7.automorph_local |   M2_disc_cup        230 s
+2026-11-29 01:03:22 | INFO    | stage7.automorph_local |   M3_macular_whole   27 s
+2026-11-29 01:03:40 | INFO    | stage7.automorph_local |   M3_macular_zone_b  18 s
+2026-11-29 01:03:41 | INFO    | stage7.automorph_local |   merge_macular      Macular_Features.csv
+2026-11-29 01:03:41 | INFO    | stage7.automorph_local |   merge_macular      0 s
+2026-11-29 01:03:41 | INFO    | stage7.automorph_local | smoke done: 22/5 images with features, 25.6 min (307.7 s/image)
+2026-11-29 01:03:41 | INFO    | stage7.automorph_local | Finished 1 batches, 22 images with features
