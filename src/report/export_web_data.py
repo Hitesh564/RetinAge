@@ -39,7 +39,7 @@ def _r(x, nd=2):
 def build(cfg: Config) -> dict:
     out: dict = {"generated": time.strftime("%Y-%m-%d %H:%M"), "dataset": None, "splits": None,
                  "age_model": None, "bias": None, "groups": None, "dm_years": None,
-                 "automorph": None, "explain": None, "deletion": None}  # fmt: skip
+                 "automorph": None, "explain": None, "regions": None, "deletion": None}  # fmt: skip
 
     ms = _csv(cfg, "master_summary")
     if ms is not None:
@@ -103,6 +103,20 @@ def build(cfg: Config) -> dict:
         summ = _json(cfg, "gap_linear_summary")
         if summ:
             out["explain"]["cv_r2"] = _r(summ["fits"].get("core", {}).get("cv_r2"), 3)
+    xgb = _json(cfg, "gap_xgb_summary")
+    if xgb and out.get("explain") is not None and "core" in xgb:
+        c = xgb["core"]
+        shap_rank = sorted(c.get("shap_mean_abs_years", {}).items(), key=lambda kv: -kv[1])
+        out["explain"]["xgb"] = {
+            "cv_r2": _r(c["xgb_cv_r2"], 3), "linear_cv_r2": _r(c["linear_cv_r2"], 3), "chosen": c["chosen"],
+            "agreement_rho": _r(xgb.get("agreement_spearman_linear_t_vs_shap", {}).get("rho"), 2),
+            "shap": [{"feature": k, "mean_abs": _r(v, 3)} for k, v in shap_rank[:8]],
+        }  # fmt: skip
+    reg = _csv(cfg, "region_enrichment")
+    if reg is not None:
+        out["regions"] = [{"region": r.region, "n_images": int(r.n_images), "enrichment": _r(r.median_enrichment, 2),
+                           "high_gap": _r(r.median_high_gap, 2), "low_gap": _r(r.median_low_gap, 2)}
+                          for r in reg.itertuples()]  # fmt: skip
     d = _json(cfg, "deletion_summary")
     if d:
         out["deletion"] = {

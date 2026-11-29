@@ -93,7 +93,78 @@ export default function Explain({ data }: { data: SiteData }) {
             )}
           </motion.div>
         </div>
+
+        {(data.explain?.xgb || data.regions) && (
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            {data.explain?.xgb && <ShapPanel xgb={data.explain.xgb} />}
+            {data.regions && <RegionPanel regions={data.regions} />}
+          </div>
+        )}
       </div>
     </section>
+  );
+}
+
+type Xgb = NonNullable<NonNullable<SiteData["explain"]>["xgb"]>;
+
+function ShapPanel({ xgb }: { xgb: Xgb }) {
+  const top = xgb.shap.filter((s) => s.mean_abs != null).slice(0, 6);
+  const max = Math.max(0.01, ...top.map((s) => s.mean_abs ?? 0));
+  return (
+    <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }}
+      className="glass rounded-3xl p-8"> {/* prettier-ignore */}
+      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mute">Non-linear check · XGBoost + SHAP</p>
+      <h3 className="mt-3 font-display text-3xl">What moves the gap most</h3>
+      <div className="mt-8 space-y-3">
+        {top.map((s) => (
+          <div key={s.feature} className="grid grid-cols-[170px_1fr_64px] items-center gap-3 text-[13px]">
+            <span className="text-mute">{s.feature}</span>
+            <div className="h-2 rounded-full bg-white/5">
+              <motion.span initial={{ width: 0 }} whileInView={{ width: `${((s.mean_abs ?? 0) / max) * 100}%` }} viewport={{ once: true }}
+                transition={{ duration: 1 }} className="block h-full rounded-full bg-amber" /> {/* prettier-ignore */}
+            </div>
+            <span className="text-right font-mono">{(s.mean_abs ?? 0).toFixed(2)} y</span>
+          </div>
+        ))}
+      </div>
+      <p className="pt-5 font-mono text-[11px] text-dim">
+        Mean |SHAP| in years · cross-validated R² XGBoost {xgb.cv_r2 ?? "–"} vs linear {xgb.linear_cv_r2 ?? "–"} → {xgb.chosen} kept
+        {xgb.agreement_rho != null ? ` · rank agreement with the linear model ρ = ${xgb.agreement_rho}` : ""}
+      </p>
+    </motion.div>
+  );
+}
+
+const REGION_LABEL: Record<string, string> = { vessel: "All vessels", artery: "Arteries", vein: "Veins", disc: "Optic disc", background: "Background" };
+
+function RegionPanel({ regions }: { regions: NonNullable<SiteData["regions"]> }) {
+  const rows = regions.filter((r) => r.enrichment != null);
+  const max = Math.max(2, ...rows.map((r) => r.enrichment ?? 0));
+  return (
+    <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.1 }}
+      className="glass rounded-3xl p-8"> {/* prettier-ignore */}
+      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mute">Occlusion maps × AutoMorph masks</p>
+      <h3 className="mt-3 font-display text-3xl">Where the model looks</h3>
+      <div className="mt-8 space-y-3">
+        {rows.map((r) => {
+          const e = r.enrichment ?? 0;
+          return (
+            <div key={r.region} className="grid grid-cols-[110px_1fr_56px] items-center gap-3 text-[13px]">
+              <span className="text-mute">{REGION_LABEL[r.region] ?? r.region}</span>
+              <div className="relative h-2 rounded-full bg-white/5">
+                <span className="absolute top-[-5px] h-[18px] w-px bg-white/30" style={{ left: `${(1 / max) * 100}%` }} />
+                <motion.span initial={{ width: 0 }} whileInView={{ width: `${(e / max) * 100}%` }} viewport={{ once: true }}
+                  transition={{ duration: 1 }} className={`block h-full rounded-full ${e > 1 ? "bg-ember" : "bg-ice"}`} /> {/* prettier-ignore */}
+              </div>
+              <span className="text-right font-mono">×{e.toFixed(2)}</span>
+            </div>
+          );
+        })}
+      </div>
+      <p className="pt-5 font-mono text-[11px] text-dim">
+        Share of the age-raising attribution inside a region ÷ the region&apos;s share of the retina (median over {rows[0]?.n_images ?? 0} eyes). ×1 = no
+        preference (marker line).
+      </p>
+    </motion.div>
   );
 }

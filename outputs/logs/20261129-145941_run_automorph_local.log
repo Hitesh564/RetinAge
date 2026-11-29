@@ -14,3 +14,5 @@
 2026-11-29 15:04:19 | INFO    | stage7.automorph_local |   batch_001 M0_preprocess      274 s
 2026-11-29 15:04:23 | INFO    | stage7.automorph_local |   M1_skip            500 M0 images -> Results/M1/Good_quality (quality model skipped)
 2026-11-29 15:04:23 | INFO    | stage7.automorph_local |   batch_001 M1_skip            4 s
+2026-11-29 15:22:18 | INFO    | stage7.automorph_local |   batch_000 M3_macular_whole   1356 s
+2026-11-29 16:05:03 | INFO    | stage7.automorph_local |   batch_001 M2_vessel          3640 s

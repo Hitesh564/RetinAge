@@ -1,0 +1,17 @@
+2026-11-29 16:07:04 | INFO    | run | command : python.exe -m src...normative_z
+2026-11-29 16:07:04 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 16:07:06 | INFO    | run | git     : 8e72b43 (uncommitted changes)
+2026-11-29 16:07:06 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 16:07:07 | INFO    | stage8.normative_z | Normative fit on 23 healthy_train images with biomarkers
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | Fractal_dimension: only 23 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | Vessel_density: only 23 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | Artery_Average_width: only 23 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | Vein_Average_width: only 23 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | Artery_Distance_tortuosity: only 23 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | Vein_Distance_tortuosity: only 23 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | Artery_Tortuosity_density: only 23 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | CRAE_Knudtson_zone_b: only 7 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | CRVE_Knudtson_zone_b: only 7 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | AVR_Knudtson_zone_b: only 7 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | Artery_Fractal_dimension: only 23 healthy_train values, no normative model
+2026-11-29 16:07:07 | WARNING | stage8.normative_z | CDR_vertical: only 12 healthy_train values, no normative model

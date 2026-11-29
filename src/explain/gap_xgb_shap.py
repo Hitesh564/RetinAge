@@ -191,6 +191,10 @@ def main(argv: list[str] | None = None) -> dict:
         if s == "core":
             model = XGBRegressor(**XGB_PARAMS).fit(X, y)
             mean_abs = shap_figures(model, X, d, cfg, args.model)
+            out[s]["shap_mean_abs_years"] = {
+                (label(c) if c.startswith("z_") else c): round(float(v), 4)
+                for c, v in mean_abs.items()
+            }
             lin_t = coefs[coefs.feature_set == s].set_index("biomarker")["t"].abs()
             common = [c for c in lin_t.index if c in mean_abs.index]
             rho = stats.spearmanr(lin_t[common], mean_abs[common])

@@ -10,7 +10,12 @@ export interface SiteData {
   groups: { group: string; n_images: number; n_patients: number; mean_gap: number | null; ci: (number | null)[]; adj_diff: number | null; adj_ci: (number | null)[]; adj_p_bh: number | null }[] | null;
   dm_years: { effect_per_10_years: number | null; ci_low: number | null; ci_high: number | null; p: number | null; n_images: number | null } | null;
   automorph: { batches_done: number; images_with_features: number; failed: number } | null;
-  explain: { linear: { biomarker: string; coef: number | null; ci: (number | null)[]; p_bh: number }[]; cv_r2?: number | null } | null;
+  explain: {
+    linear: { biomarker: string; coef: number | null; ci: (number | null)[]; p_bh: number }[];
+    cv_r2?: number | null;
+    xgb?: { cv_r2: number | null; linear_cv_r2: number | null; chosen: string; agreement_rho: number | null; shap: { feature: string; mean_abs: number | null }[] };
+  } | null;
+  regions?: { region: string; n_images: number; enrichment: number | null; high_gap: number | null; low_gap: number | null }[] | null;
   deletion: { n_images: number; auc_important_mean: number; auc_random_mean: number; pct_images_important_gt_random: number } | null;
 }
 
