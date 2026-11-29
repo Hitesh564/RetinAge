@@ -103,3 +103,53 @@ html.lenis body {
     animation: none;
   }
 }
+
+/* custom cursor (fine pointers only; the class is set by Cursor.tsx) */
+.cursor-ring,
+.cursor-dot {
+  display: none;
+}
+html.has-cursor .cursor-ring,
+html.has-cursor .cursor-dot {
+  display: block;
+}
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}
+.cursor-ring {
+  transition: border-color 0.3s;
+  will-change: transform;
+}
+
+/* HUD chapter rail */
+.hud-dot {
+  transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.hud-dot.hud-on {
+  background: #ff5a1f;
+  border-color: #ff5a1f;
+  box-shadow: 0 0 10px #ff5a1f;
+}
+
+/* pointer-tracked 3-D tilt with a soft glare */
+.tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 140 80 / 0.12), transparent 45%);
+}
+.tilt:hover::after {
+  opacity: 1;
+}

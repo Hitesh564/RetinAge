@@ -10,3 +10,58 @@
 2026-11-29 16:05:51 | INFO    | stage7.automorph_local | batch_000: 500 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\batch_000
 2026-11-29 16:05:51 | INFO    | stage7.automorph_local | batch_001: resuming after M2_vessel
 2026-11-29 16:05:51 | INFO    | stage7.automorph_local | batch_001: 500 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\batch_001
+2026-11-29 17:29:37 | INFO    | stage7.automorph_local |   batch_000 M3_macular_zone_b  5027 s
+2026-11-29 17:29:38 | INFO    | stage7.automorph_local |   merge_macular      Macular_Features.csv
+2026-11-29 17:29:38 | INFO    | stage7.automorph_local |   batch_000 merge_macular      1 s
+2026-11-29 17:29:38 | WARNING | stage7.automorph_local | batch_000: 2 of 500 images have no features (AutoMorph dropped them): ['2957_right', '2460_left']
+2026-11-29 17:29:39 | INFO    | stage7.automorph_local | batch_000 done: 498/500 images with features, 294.7 min (35.4 s/image)
+2026-11-29 17:45:56 | INFO    | stage7.automorph_local |   batch_001 M2_artery_vein     6005 s
+2026-11-29 18:18:33 | INFO    | stage7.automorph_local |   batch_001 M2_disc_cup        1957 s
+2026-11-29 18:18:33 | INFO    | stage7.automorph_local | batch_001: networks done; features run alongside the next batch
+2026-11-29 18:18:33 | INFO    | stage7.automorph_local | batch_001: resuming after M2_disc_cup
+2026-11-29 18:18:33 | INFO    | stage7.automorph_local | batch_001: 500 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\batch_001
+2026-11-29 18:18:36 | INFO    | stage7.automorph_local | batch_002: 500 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\batch_002
+2026-11-29 18:18:37 | INFO    | stage7.automorph_local |   batch_002 resolution         1 s
+2026-11-29 18:18:37 | INFO    | stage7.automorph_local |   batch_002 data_dirs          0 s
+2026-11-29 18:24:04 | INFO    | stage7.automorph_local |   batch_002 M0_preprocess      326 s
+2026-11-29 18:24:07 | INFO    | stage7.automorph_local |   M1_skip            500 M0 images -> Results/M1/Good_quality (quality model skipped)
+2026-11-29 18:24:07 | INFO    | stage7.automorph_local |   batch_002 M1_skip            4 s
+2026-11-29 19:28:06 | INFO    | stage7.automorph_local |   batch_001 M2_disc_centre     4173 s
+2026-11-29 19:31:20 | INFO    | stage7.automorph_local |   batch_002 M2_vessel          4032 s
+2026-11-29 19:49:10 | INFO    | stage7.automorph_local |   batch_001 M3_macular_whole   1264 s
+2026-11-29 20:44:48 | INFO    | stage7.automorph_local |   batch_002 M2_artery_vein     4408 s
+2026-11-29 20:59:30 | INFO    | stage7.automorph_local |   batch_001 M3_macular_zone_b  4220 s
+2026-11-29 20:59:31 | INFO    | stage7.automorph_local |   merge_macular      Macular_Features.csv
+2026-11-29 20:59:31 | INFO    | stage7.automorph_local |   batch_001 merge_macular      0 s
+2026-11-29 20:59:31 | WARNING | stage7.automorph_local | batch_001: 1 of 500 images have no features (AutoMorph dropped them): ['2514_right']
+2026-11-29 20:59:31 | INFO    | stage7.automorph_local | batch_001 done: 499/500 images with features, 359.0 min (43.1 s/image)
+2026-11-29 21:03:45 | INFO    | stage7.automorph_local |   batch_002 M2_disc_cup        1137 s
+2026-11-29 21:03:45 | INFO    | stage7.automorph_local | batch_002: networks done; features run alongside the next batch
+2026-11-29 21:03:45 | INFO    | stage7.automorph_local | batch_002: resuming after M2_disc_cup
+2026-11-29 21:03:45 | INFO    | stage7.automorph_local | batch_002: 500 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\batch_002
+2026-11-29 21:03:46 | INFO    | stage7.automorph_local | batch_003: 250 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\batch_003
+2026-11-29 21:03:47 | INFO    | stage7.automorph_local |   batch_003 resolution         1 s
+2026-11-29 21:03:47 | INFO    | stage7.automorph_local |   batch_003 data_dirs          0 s
+2026-11-29 21:05:07 | INFO    | stage7.automorph_local |   batch_003 M0_preprocess      80 s
+2026-11-29 21:05:08 | INFO    | stage7.automorph_local |   M1_skip            250 M0 images -> Results/M1/Good_quality (quality model skipped)
+2026-11-29 21:05:08 | INFO    | stage7.automorph_local |   batch_003 M1_skip            1 s
+2026-11-29 21:24:23 | INFO    | stage7.automorph_local |   batch_003 M2_vessel          1155 s
+2026-11-29 21:33:42 | INFO    | stage7.automorph_local |   batch_002 M2_disc_centre     1797 s
+2026-11-29 21:55:47 | INFO    | stage7.automorph_local |   batch_002 M3_macular_whole   1325 s
+2026-11-29 22:00:50 | INFO    | stage7.automorph_local |   batch_003 M2_artery_vein     2187 s
+2026-11-29 22:10:51 | INFO    | stage7.automorph_local |   batch_003 M2_disc_cup        601 s
+2026-11-29 22:10:51 | INFO    | stage7.automorph_local | batch_003: networks done; features run alongside the next batch
+2026-11-29 22:10:51 | INFO    | stage7.automorph_local | Deadline 2026-11-29 21:45 reached; not starting batch_004
+2026-11-29 22:10:51 | INFO    | stage7.automorph_local | batch_003: resuming after M2_disc_cup
+2026-11-29 22:10:51 | INFO    | stage7.automorph_local | batch_003: 250 images -> C:\Users\hites\Desktop\Retinal\outputs\automorph\runs\batch_003
+2026-11-29 22:18:12 | INFO    | stage7.automorph_local |   batch_003 M2_disc_centre     440 s
+2026-11-29 22:22:46 | INFO    | stage7.automorph_local |   batch_003 M3_macular_whole   275 s
+2026-11-29 22:34:58 | INFO    | stage7.automorph_local |   batch_002 M3_macular_zone_b  2351 s
+2026-11-29 22:34:59 | INFO    | stage7.automorph_local |   merge_macular      Macular_Features.csv
+2026-11-29 22:34:59 | INFO    | stage7.automorph_local |   batch_002 merge_macular      0 s
+2026-11-29 22:34:59 | INFO    | stage7.automorph_local | batch_002 done: 500/500 images with features, 256.4 min (30.8 s/image)
+2026-11-29 22:38:18 | INFO    | stage7.automorph_local |   batch_003 M3_macular_zone_b  932 s
+2026-11-29 22:38:18 | INFO    | stage7.automorph_local |   merge_macular      Macular_Features.csv
+2026-11-29 22:38:18 | INFO    | stage7.automorph_local |   batch_003 merge_macular      0 s
+2026-11-29 22:38:18 | INFO    | stage7.automorph_local | batch_003 done: 250/250 images with features, 94.5 min (22.7 s/image)
+2026-11-29 22:38:18 | INFO    | stage7.automorph_local | Finished 5 batches, 1796 images with features

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29 12:29",
+  "generated": "2026-11-30 00:38",
   "dataset": {
     "brset": {
       "images": 10820,
@@ -94,7 +94,7 @@
         2.22,
         4.0
       ],
-      "adj_p_bh": 1.2296366092249639e-11
+      "adj_p_bh": 1.229636609224964e-11
     },
     {
       "group": "Diabetes",
@@ -126,7 +126,7 @@
         3.52,
         5.5
       ],
-      "adj_p_bh": 1.4350142059347994e-18
+      "adj_p_bh": 1.4350142059347996e-18
     },
     {
       "group": "Hypertension only",
@@ -158,7 +158,7 @@
         1.52,
         3.19
       ],
-      "adj_p_bh": 4.646578691934558e-08
+      "adj_p_bh": 4.6465786919345585e-08
     },
     {
       "group": "DR grade 0",
@@ -206,7 +206,7 @@
         5.5,
         8.6
       ],
-      "adj_p_bh": 1.4350142059347994e-18
+      "adj_p_bh": 1.4350142059347996e-18
     },
     {
       "group": "DR grade 3",
@@ -249,10 +249,168 @@
     "p": 0.00017
   },
   "automorph": {
-    "batches_done": 1,
-    "images_with_features": 49,
-    "failed": 1
+    "batches_done": 5,
+    "images_with_features": 1796,
+    "failed": 4
   },
-  "explain": null,
-  "deletion": null
+  "explain": {
+    "linear": [
+      {
+        "biomarker": "Fractal dim.",
+        "coef": 1.948,
+        "ci": [
+          0.127,
+          3.768
+        ],
+        "p_bh": 0.0760847912428529
+      },
+      {
+        "biomarker": "Vessel density",
+        "coef": -3.051,
+        "ci": [
+          -4.587,
+          -1.515
+        ],
+        "p_bh": 0.0007904014530914
+      },
+      {
+        "biomarker": "Artery width",
+        "coef": -0.848,
+        "ci": [
+          -1.949,
+          0.252
+        ],
+        "p_bh": 0.1745159364621268
+      },
+      {
+        "biomarker": "Vein width",
+        "coef": 0.379,
+        "ci": [
+          -0.699,
+          1.457
+        ],
+        "p_bh": 0.4908728725798731
+      },
+      {
+        "biomarker": "Artery tortuosity (log)",
+        "coef": 0.467,
+        "ci": [
+          0.005,
+          0.929
+        ],
+        "p_bh": 0.0760847912428529
+      },
+      {
+        "biomarker": "Vein tortuosity (log)",
+        "coef": 0.702,
+        "ci": [
+          0.24,
+          1.164
+        ],
+        "p_bh": 0.0116638529761545
+      },
+      {
+        "biomarker": "Artery tort. density (log)",
+        "coef": 0.237,
+        "ci": [
+          -0.226,
+          0.7
+        ],
+        "p_bh": 0.361550990949158
+      },
+      {
+        "biomarker": "Artery fractal dim.",
+        "coef": -1.16,
+        "ci": [
+          -2.256,
+          -0.064
+        ],
+        "p_bh": 0.0760847912428529
+      }
+    ],
+    "cv_r2": 0.124,
+    "xgb": {
+      "cv_r2": 0.064,
+      "linear_cv_r2": 0.124,
+      "chosen": "linear",
+      "agreement_rho": 0.24,
+      "shap": [
+        {
+          "feature": "dataset_odir",
+          "mean_abs": 1.385
+        },
+        {
+          "feature": "Vessel density",
+          "mean_abs": 1.185
+        },
+        {
+          "feature": "Artery fractal dim.",
+          "mean_abs": 1.112
+        },
+        {
+          "feature": "Artery width",
+          "mean_abs": 0.791
+        },
+        {
+          "feature": "Artery tortuosity (log)",
+          "mean_abs": 0.578
+        },
+        {
+          "feature": "Vein width",
+          "mean_abs": 0.577
+        },
+        {
+          "feature": "Vein tortuosity (log)",
+          "mean_abs": 0.57
+        },
+        {
+          "feature": "Artery tort. density (log)",
+          "mean_abs": 0.509
+        }
+      ]
+    }
+  },
+  "regions": [
+    {
+      "region": "vessel",
+      "n_images": 39,
+      "enrichment": 0.96,
+      "high_gap": 0.96,
+      "low_gap": 0.93
+    },
+    {
+      "region": "artery",
+      "n_images": 39,
+      "enrichment": 0.88,
+      "high_gap": 0.88,
+      "low_gap": 0.89
+    },
+    {
+      "region": "vein",
+      "n_images": 39,
+      "enrichment": 0.97,
+      "high_gap": 1.07,
+      "low_gap": 0.94
+    },
+    {
+      "region": "disc",
+      "n_images": 36,
+      "enrichment": 0.68,
+      "high_gap": 0.84,
+      "low_gap": 0.41
+    },
+    {
+      "region": "background",
+      "n_images": 39,
+      "enrichment": 1.01,
+      "high_gap": 0.99,
+      "low_gap": 1.02
+    }
+  ],
+  "deletion": {
+    "n_images": 40,
+    "auc_important_mean": 2.5217438387870788,
+    "auc_random_mean": 1.207893910277635,
+    "pct_images_important_gt_random": 87.5
+  }
 }

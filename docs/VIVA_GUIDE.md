@@ -43,7 +43,7 @@ Because Branch B never sees the age model, a link between them is evidence. It i
 | 4 | **Age model**: ridge regression on the 1,024 numbers, trained on healthy-train only; regularisation chosen by 5-fold patient-grouped cross-validation | `src/age_model/fit_ridge.py`, `torch_age_model.py` | **MAE 6.83 years, R² 0.64, r 0.80** on 648 unseen healthy test images |
 | 5 | **Bias correction**: every age model over-predicts the young and under-predicts the old (regression to the mean). We fit that trend on healthy-val and subtract it | `src/gap/bias_correction.py` | correlation of gap with age: **−0.60 → 0.001**; healthy normal range ±14.7 years |
 | 6 | **Does the gap mean something?** Compare each disease group with healthy test eyes, adjusted for age, sex and dataset, with patient-clustered CIs and multiple-testing correction | `src/analysis/disease_groups.py`, `fairness.py` | see §3 |
-| 7 | **AutoMorph** (TVST 2022): segments vessels, separates arteries/veins, finds the optic disc, measures the vessels | `src/vessels/run_automorph_local.py`, `automorph_posix_launcher.py` | run on a priority subset of ~2,000 images (CPU time; see §5) |
+| 7 | **AutoMorph** (TVST 2022): segments vessels, separates arteries/veins, finds the optic disc, measures the vessels | `src/vessels/run_automorph_local.py`, `automorph_posix_launcher.py` | run on a priority subset of 1,796 images (CPU time; see §5) |
 | 8 | **Biomarkers + normal ranges**: 12 biomarkers; a "growth chart" per biomarker fitted on healthy-train (age, age², sex, camera) → z-score = how unusual this eye's vessel is for someone like this | `src/vessels/import_automorph.py`, `normative_z.py` | see §4 |
 | 9 | **Explain the gap**: linear regression *gap ~ biomarker z-scores* (years per 1 SD), then XGBoost + SHAP as a non-linear check | `src/explain/gap_linear.py`, `gap_xgb_shap.py` | see §4 |
 | 10 | **Where does the model look?** Occlusion: blur one patch at a time and see how the predicted age changes. Compare the heatmap with AutoMorph's vessel/disc masks (region enrichment). Deletion test: removing the "important" patches first must change the prediction more than removing random ones | `src/explain/occlusion.py`, `region_enrichment.py`, `deletion_test.py` | see §4 |
@@ -84,29 +84,129 @@ Figure: `outputs/figures/gap_vs_diabetes_years.png`.
 
 ## 4. Results: Branch B (vessels and explainability)
 
-*Filled in from the overnight run (`outputs/tables/gap_linear_coefficients.csv`,
-`gap_xgb_summary.json`, `region_enrichment.csv`, `deletion_summary.json`; figures in
-`outputs/figures/`).*
+**What ran.** AutoMorph measured **1,796 photos** (5 batches, ~23–31 s per photo on the laptop CPU).
+- The normal ranges ("growth charts") were fitted on **818 healthy-train photos**.
+- The explanation models use only photos that played no part in that fit: healthy-test + disease
+  pool, **953 photos / 656 patients** with all 8 core biomarkers.
+- The optic disc was found in **41.6%** of photos, so the zone measures (CRAE, CRVE, AVR) exist for
+  only 403 photos. They are analysed separately as the "extended" set.
+
+### 4.1 Which vessel changes go with an older-looking retina?
+
+Linear model: *gap ~ biomarker z-scores + age, sex, dataset*. Coefficients are in years of gap per
+1 SD of the biomarker; 95% CI clustered by patient; p corrected with Benjamini–Hochberg.
+Figure: `outputs/figures/linear_coefficients.png`. Table: `outputs/tables/gap_linear_coefficients.csv`.
+
+| Biomarker (z-score) | Years of gap per +1 SD | 95% CI | p (BH) |
+|---|---|---|---|
+| **Vessel density** | **−3.05** | [−4.59, −1.52] | **0.0008** |
+| **Vein tortuosity** | **+0.70** | [+0.24, +1.16] | **0.012** |
+| Fractal dimension | +1.95 | [+0.13, +3.77] | 0.076 |
+| Artery fractal dimension | −1.16 | [−2.26, −0.06] | 0.076 |
+| Artery tortuosity | +0.47 | [+0.01, +0.93] | 0.076 |
+| Artery width | −0.85 | [−1.95, +0.25] | 0.17 |
+| Vein width | +0.38 | [−0.70, +1.46] | 0.49 |
+| Artery tortuosity density | +0.24 | [−0.23, +0.70] | 0.36 |
+
+How to say it:
+- **Sparser vessels than normal for your age → the retina looks older.** One SD less vessel density
+  goes with about 3 extra years of gap. This matches vessel rarefaction with aging and hypertension.
+- **More twisted veins → older-looking.** +0.7 years per SD. Tortuosity rises with blood pressure and
+  diabetes.
+- The fractal-dimension terms are not significant after correction. They are also strongly
+  correlated with vessel density (both measure branching), so their signs should not be interpreted
+  on their own.
+- The zone measures (CRAE, CRVE, AVR, cup/disc ratio; 403 photos) show **nothing significant**.
+  Too few photos, because the disc is often not found.
+
+**How much do the biomarkers explain?** Cross-validated R² = **0.12** (MAE 5.2 y). The 8 vessel
+biomarkers explain about an eighth of the gap.
+
+**Does the deep model see more than the measurements?** On the same healthy photos:
+- biomarkers alone predict age with MAE **10.8 y**;
+- RETFound + ridge predicts it with **6.5 y**.
+
+RETFound captures much more than these hand-made measurements. That is expected and is a finding in
+itself.
+
+### 4.2 Non-linear check: XGBoost + SHAP
+
+Figures: `outputs/figures/shap_bar.png`, `shap_beeswarm.png`, `shap_dependence_top3.png`.
+- XGBoost did **not** beat the linear model: CV R² **0.06** vs **0.12**. There is no evidence of strong
+  non-linear effects, so the linear model is the main result.
+- SHAP's top features are dataset (ODIR vs BRSET, a covariate), **vessel density** and
+  **artery fractal dimension**. Vessel density is top-ranked by both methods.
+- Overall rank agreement between linear t-values and SHAP is weak (Spearman ρ = 0.24, p = 0.57,
+  8 features). Say this openly: the two methods agree on the strongest signal, not on the order of
+  the weak ones.
+
+### 4.3 Where does RETFound look? Occlusion maps
+
+Occlusion was run on **40 photos**: 15 healthy, 15 hypertension and 10 diabetes, each split into
+high-gap, typical-gap and low-gap eyes.
+- A 32-pixel window was slid over the 224 × 224 input in steps of 16 pixels (13 × 13 positions).
+  At each position the window was blurred and the change in predicted age was recorded.
+- Figure (local only; it contains patient photos): `outputs/figures/occlusion_examples.png`.
+
+**Region enrichment** (`outputs/tables/region_enrichment.csv`, `region_enrichment.png`): enrichment
+is the share of "looks older" attribution in a region divided by that region's share of the retina.
+×1 means no preference.
+
+| Region | Median enrichment | High-gap eyes | Low-gap eyes |
+|---|---|---|---|
+| Vessels (all) | 0.96 | 0.96 | 0.93 |
+| Arteries | 0.88 | 0.88 | 0.89 |
+| Veins | 0.97 | 1.07 | 0.94 |
+| Optic disc | 0.68 | 0.84 | 0.41 |
+| Background retina | 1.01 | 0.99 | 1.02 |
+
+How to say it:
+- **The attribution is spread over the whole retina, not concentrated on vessel pixels** (all ≈ ×1).
+  RETFound uses global appearance (vessels *and* the tissue around them: texture, pigment, reflex),
+  not just the vessel outlines.
+- The optic disc gets more attribution in high-gap eyes than low-gap eyes (0.84 vs 0.41), but this
+  is not significant (p = 0.11).
+- 32-pixel patches are much wider than a vessel, so vessel-level precision is limited.
+  That is a limitation of occlusion at this resolution.
+
+**Deletion test (is the map faithful?)** Figure: `outputs/figures/deletion_curve.png`.
+- Hide the most important patches first and track how far the prediction moves; compare with hiding
+  random patches.
+- Result on 40 photos:
+  - area under the curve **2.52 (important first) vs 1.21 (random)**, about **2.1×**;
+  - important-first wins in **87.5%** of photos (35/40);
+  - Wilcoxon p = 9 × 10⁻⁹.
+- Hiding just the top 5% of patches moves the prediction by **2.9 years**; hiding 5% at random
+  moves it by 1.1 years.
+- **The maps are faithful:** they point at the regions the model actually uses.
+
+---
+
+**One-sentence summary for Branch B:** eyes whose vessels are sparser and more twisted than normal
+for their age have an older-looking retina. The vessel measurements explain part of the gap, and
+RETFound uses more than the vessels alone.
 
 ---
 
 ## 5. Honest limitations (say these before they are asked)
 
-- **AutoMorph ran on a subset.** On a laptop CPU it takes ~16 s per photo. For the viva it ran on a
-  priority subset of about 2,000 images:
+- **AutoMorph ran on a subset.** On a laptop CPU it takes ~20-35 s per photo. For the viva it ran on a
+  priority subset of 1,796 images:
   - 800 healthy-train images for the normal ranges;
   - all 648 healthy-test images;
-  - about 550 disease images.
+  - about 300 disease images (a random sample of the disease pool).
 
   The code runs the rest unchanged; only time is missing.
 - **Single-network AutoMorph** for vessels and artery/vein (the first member of each ensemble) to
   save CPU time. We checked it against the full ensemble on sample images: within ~1–5% on
   whole-image features.
-- **AutoMorph finds the optic disc in only ~40% of these macula-centred photos.** So the zone-based
+- **AutoMorph finds the optic disc in only 41.6% of these macula-centred photos.** So the zone-based
   measures are missing for many images: CRAE (artery width), CRVE (vein width) and AVR (their ratio).
   The other 8 biomarkers are complete.
 - **Widths are in relative units, not microns** (camera resolution is unknown).
 - **The healthy group may include undiagnosed people:** about half of BRSET has no comorbidity record.
+- **Occlusion explained only 40 photos** (~2 min each on the CPU), so the region results are a pilot.
+- **Biomarkers explain ~12% of the gap**: the explanation is partial by design, since RETFound sees more than 8 numbers.
 - **Associations, not causes.** SHAP explains the XGBoost surrogate, not RETFound itself.
 - **Research prototype**, not a diagnosis or a medical device.
 

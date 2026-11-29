@@ -1,0 +1,47 @@
+2026-11-29 22:39:05 | INFO    | run | command : python.exe -m src...gap_xgb_shap --config C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 22:39:05 | INFO    | run | config  : C:\Users\hites\Desktop\Retinal\configs\config.yaml
+2026-11-29 22:39:05 | INFO    | run | git     : 68cc22d (uncommitted changes)
+2026-11-29 22:39:05 | INFO    | run | host    : Hitesh | python 3.12.6
+2026-11-29 22:39:08 | INFO    | stage9.gap_xgb_shap | core     set: XGBoost CV R² 0.064 vs linear 0.124 -> use linear
+2026-11-29 22:39:17 | INFO    | stage9.gap_xgb_shap | extended set: XGBoost CV R² -0.003 vs linear 0.020 -> use linear
+2026-11-29 22:39:20 | INFO    | stage9.gap_xgb_shap | Summary: {
+ "model": "ridge",
+ "core": {
+  "n_images": 953,
+  "xgb_cv_r2": 0.06402603222362313,
+  "xgb_cv_mae": 5.443225032722899,
+  "linear_cv_r2": 0.12372170559434059,
+  "chosen": "linear",
+  "shap_mean_abs_years": {
+   "dataset_odir": 1.385,
+   "Vessel density": 1.1847,
+   "Artery fractal dim.": 1.1119,
+   "Artery width": 0.7908,
+   "Artery tortuosity (log)": 0.5779,
+   "Vein width": 0.5771,
+   "Vein tortuosity (log)": 0.5704,
+   "Artery tort. density (log)": 0.5088,
+   "Fractal dim.": 0.4562,
+   "sex_F": 0.3594
+  }
+ },
+ "agreement_spearman_linear_t_vs_shap": {
+  "rho": 0.2380952380952381,
+  "p": 0.5701563208157683,
+  "n_features": 8
+ },
+ "extended": {
+  "n_images": 403,
+  "xgb_cv_r2": -0.002529219861388432,
+  "xgb_cv_mae": 5.679736089764166,
+  "linear_cv_r2": 0.019879860324243603,
+  "chosen": "linear"
+ },
+ "age_baseline": {
+  "n_images": 814,
+  "xgb_biomarkers_to_age_cv_mae": 10.767771406900092,
+  "xgb_biomarkers_to_age_cv_r2": 0.13694882820261178,
+  "retfound_ridge_oof_mae_same_images": 6.488460709480455,
+  "retfound_ridge_oof_mae_all_healthy_train": 6.370027640834451
+ }
+}

@@ -36,21 +36,28 @@ export function Marquee() {
 
 export default function Manifesto() {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 45%"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 60%", "end end"] });
   const words = TEXT.split(" ");
+  const fade = useTransform(scrollYProgress, [0.72, 0.9], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0.6, 0.92], [1, 1.25]);
   return (
-    <section ref={ref} className="mx-auto max-w-5xl px-6 py-40">
-      <p className="mb-10 font-mono text-[11px] uppercase tracking-[0.3em] text-ember">The window</p>
-      <p className="font-display text-[clamp(2rem,4.6vw,3.9rem)] leading-[1.12] tracking-[-0.01em]">
-        {words.map((w, i) => (
-          <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
-        ))}
-      </p>
-      <p className="mt-12 max-w-xl text-mute">
-        Deep learning can read that trace as a <span className="text-ink">retinal age</span>. When the retina looks
-        older than the person, the difference (the <span className="text-ink">retinal age gap</span>) has been linked
-        to cardiovascular disease and mortality in large studies.
-      </p>
+    <section ref={ref} data-act="Dive" className="relative h-[220vh]">
+      <motion.div style={{ opacity: fade, scale }} className="sticky top-0 flex h-[100svh] items-center">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,6,10,0.72)_0%,rgba(5,6,10,0.35)_55%,transparent_80%)]" />
+        <div className="relative mx-auto max-w-5xl px-6 text-center">
+          <p className="mb-10 font-mono text-[11px] uppercase tracking-[0.3em] text-ember">The window</p>
+          <p className="font-display text-[clamp(2rem,4.6vw,3.9rem)] leading-[1.12] tracking-[-0.01em] [text-shadow:0_2px_30px_rgba(0,0,0,0.8)]">
+            {words.map((w, i) => (
+              <Word key={i} word={w} progress={scrollYProgress} range={[(i / words.length) * 0.55, ((i + 1) / words.length) * 0.55]} />
+            ))}
+          </p>
+          <p className="mx-auto mt-12 max-w-xl text-mute [text-shadow:0_2px_20px_rgba(0,0,0,0.9)]">
+            Deep learning can read that trace as a <span className="text-ink">retinal age</span>. When the retina looks
+            older than the person, the difference (the <span className="text-ink">retinal age gap</span>) has been linked
+            to cardiovascular disease and mortality in large studies.
+          </p>
+        </div>
+      </motion.div>
     </section>
   );
 }

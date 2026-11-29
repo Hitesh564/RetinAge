@@ -28,7 +28,8 @@ def _cfg(tmp_path: Path, table: pd.DataFrame):
     base = Path(__file__).resolve().parents[1] / "configs" / "config.yaml"
     p = tmp_path / "c.yaml"
     p.write_text(f"inherit: {base.as_posix()}\ndata_root: {tmp_path.as_posix()}\n"
-                 f"output_root: {(tmp_path / 'out').as_posix()}\n", encoding="utf-8")  # fmt: skip
+                 f"output_root: {(tmp_path / 'out').as_posix()}\n"
+                 "automorph: {stop_at: null}\n", encoding="utf-8")  # fmt: skip  (no wall-clock cut-off in tests)
     cfg = load_config(p)
     table.to_csv(cfg.artefact("master_table"), index=False)
     return p, cfg

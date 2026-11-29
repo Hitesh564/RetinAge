@@ -31,10 +31,10 @@ The two branches stay independent, so the explanation is not circular.
 | 1-2 | `src.data.build_master_table`, `make_splits` | ✅ 17,820 images / 9,149 patients; healthy train/val/test = 1,635 / 351 / 351 patients |
 | 3 | `src.age_model.extract_embeddings` (frozen RETFound) | ✅ 17,820 images × 1,024 features (~10 h on the laptop CPU) |
 | 4-6 | `fit_ridge`, `torch_age_model`, `bias_correction`, `disease_groups`, `fairness` | ✅ healthy-test MAE 6.83 y (R² 0.64, r 0.80); age bias r −0.60 → 0.001; adjusted gap vs healthy: HTN +3.1 y, DM +2.7 y, both +4.5 y, DR grade 4 +8.5 y |
-| 7 | AutoMorph (`src.vessels.run_automorph_local`) | ⏳ running on the laptop CPU, ~2.2 h per 500 images (single-core steps overlap the next batch); priority subset of ~2,000 images (800 healthy-train, 648 healthy-test, ~550 disease) for the viva; the rest can continue later, resumable per step |
-| 8-9 | `import_automorph`, `normative_z`, `gap_linear`, `gap_xgb_shap` | 🧪 ready, tested |
-| 10 | `occlusion`, `region_enrichment`, `deletion_test` | 🧪 ready, tested |
-| 12 | `src.report.report_card`, website (`web/`), API (`api/`) | 🧪 report cards ready; website built (real results); API built, checked equal to the pipeline |
+| 7 | AutoMorph (`src.vessels.run_automorph_local`) | ✅ 1,796 images measured on the laptop CPU (~23-31 s per image): 818 healthy-train for normal ranges, all healthy-test, ~300 disease; the rest can continue later, resumable per step |
+| 8-9 | `import_automorph`, `normative_z`, `gap_linear`, `gap_xgb_shap` | ✅ 953 images / 656 patients: lower vessel density −3.05 y per SD (p_BH 0.0008), higher vein tortuosity +0.70 y per SD (p_BH 0.012); biomarkers explain CV R² 0.12 of the gap; XGBoost no better (0.06), linear kept |
+| 10 | `occlusion`, `region_enrichment`, `deletion_test` | ✅ 40 images: attribution spread over the whole retina (vessel enrichment ×0.96, disc ×0.68); deletion test faithful: important patches change the prediction 2.1× more than random (87.5% of images, p = 9e-9) |
+| 12 | `src.report.report_card`, website (`web/`), API (`api/`) | ✅ report cards (local only); scroll-driven 3-D website with the real results; API checked equal to the pipeline |
 | C | `finetune_retfound` (last blocks unfrozen) | future work (code + tests ready) |
 
 Results are added here only after they are produced by the code on the real data.
@@ -93,7 +93,7 @@ and pass `--config configs/server.yaml`.
 configs/     single YAML config (+ per-machine overrides)
 src/         pipeline packages: data, age_model, gap, analysis, vessels, explain, extras, report
 tests/       pytest suite
-web/         product website (Next.js, deployed on Vercel)
+web/         product website (Next.js + React Three Fiber scroll film, deploys on Vercel)
 api/         prediction API for the website's live demo (FastAPI; see api/README.md)
 scripts/     shell helpers (GPU server, AutoMorph)
 notebooks/   exploration only; no pipeline logic

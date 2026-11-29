@@ -161,6 +161,15 @@ function RegionPanel({ regions }: { regions: NonNullable<SiteData["regions"]> })
           );
         })}
       </div>
+      {(() => {
+        const v = rows.find((r) => r.region === "vessel")?.enrichment;
+        return v != null && v > 0.8 && v < 1.25 ? (
+          <p className="pt-6 text-[14px] leading-relaxed text-mute">
+            Close to ×1 almost everywhere: the model reads the <span className="text-ink">whole retina</span>, vessels and
+            the tissue around them, rather than only the vessel outlines.
+          </p>
+        ) : null;
+      })()}
       <p className="pt-5 font-mono text-[11px] text-dim">
         Share of the age-raising attribution inside a region ÷ the region&apos;s share of the retina (median over {rows[0]?.n_images ?? 0} eyes). ×1 = no
         preference (marker line).

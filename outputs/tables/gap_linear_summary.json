@@ -1,0 +1,27 @@
+{
+  "missing": {
+    "rows_with_biomarkers": 969,
+    "disc_found_pct": 41.6,
+    "core_usable_rows": 953,
+    "core_missing_pct": 1.7,
+    "extended_usable_rows": 403,
+    "extended_missing_pct": 58.4
+  },
+  "fits": {
+    "core": {
+      "n_images": 953,
+      "n_patients": 656,
+      "r2_in_sample": 0.15041632149181006,
+      "cv_r2": 0.12372170559434059,
+      "cv_mae": 5.24342814301135
+    },
+    "extended": {
+      "n_images": 403,
+      "n_patients": 302,
+      "r2_in_sample": 0.14951668283038877,
+      "cv_r2": 0.019879860324243603,
+      "cv_mae": 5.568192902736298
+    }
+  },
+  "model": "ridge"
+}

@@ -67,6 +67,6 @@ automorph:
   overlap_features: true    # single-core steps (disc crop, M3) of batch N run while batch N+1's networks run
   feature_workers: 2        # batches whose single-core steps may run at the same time
   healthy_train_first: 800  # normative reference needs ~800; then healthy_test, disease pool, rest of healthy_train
-  stop_at: "2026-11-29 20:30"  # no NEW batch after this time (re-read before each batch; null = run all)
+  stop_at: "2026-11-29 21:45"  # no NEW batch after this time (re-read before each batch; null = run all)
 
 occlusion: {window: 32, stride: 16, blur_kernel: 31, n_images: 150}

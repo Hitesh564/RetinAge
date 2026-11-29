@@ -1,0 +1,41 @@
+{
+  "model": "ridge",
+  "core": {
+    "n_images": 953,
+    "xgb_cv_r2": 0.06402603222362313,
+    "xgb_cv_mae": 5.443225032722899,
+    "linear_cv_r2": 0.12372170559434059,
+    "chosen": "linear",
+    "shap_mean_abs_years": {
+      "dataset_odir": 1.385,
+      "Vessel density": 1.1847,
+      "Artery fractal dim.": 1.1119,
+      "Artery width": 0.7908,
+      "Artery tortuosity (log)": 0.5779,
+      "Vein width": 0.5771,
+      "Vein tortuosity (log)": 0.5704,
+      "Artery tort. density (log)": 0.5088,
+      "Fractal dim.": 0.4562,
+      "sex_F": 0.3594
+    }
+  },
+  "agreement_spearman_linear_t_vs_shap": {
+    "rho": 0.2380952380952381,
+    "p": 0.5701563208157683,
+    "n_features": 8
+  },
+  "extended": {
+    "n_images": 403,
+    "xgb_cv_r2": -0.002529219861388432,
+    "xgb_cv_mae": 5.679736089764166,
+    "linear_cv_r2": 0.019879860324243603,
+    "chosen": "linear"
+  },
+  "age_baseline": {
+    "n_images": 814,
+    "xgb_biomarkers_to_age_cv_mae": 10.767771406900092,
+    "xgb_biomarkers_to_age_cv_r2": 0.13694882820261178,
+    "retfound_ridge_oof_mae_same_images": 6.488460709480455,
+    "retfound_ridge_oof_mae_all_healthy_train": 6.370027640834451
+  }
+}

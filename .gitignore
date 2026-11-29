@@ -51,3 +51,12 @@ outputs/transfer/
 
 # Claude Code local settings
 .claude/
+
+# figures that show real patient photos or single-patient values (BRSET licence: no sharing).
+# Kept locally for the viva only.
+outputs/figures/occlusion_examples.png
+outputs/figures/shap_waterfall_examples*.png
+# these logs list individual image IDs with per-image values (licence: no per-image data)
+outputs/logs/*_occlusion.log
+outputs/logs/*_deletion_test.log
+outputs/logs/*_report_card.log

@@ -34,9 +34,14 @@ and redeploy to update the site.
 
 ```
 app/            layout (fonts, smooth scroll), page (section order)
-components/     Hero, Manifesto + Marquee, Pipeline, Results, Explain, Demo, Science + Footer, Nav
-components/three/   RetinaScene (R3F globe + vessels + bloom), vessels.ts (procedural vessel tree)
-components/pipeline/Visuals.tsx   SVG/HTML visuals for the 5 pipeline steps
+lib/story.ts    scroll "director": page scroll -> one story time t (one act per [data-act] section)
 lib/data.ts     typed access to data/results.json
+components/three/Experience.tsx   fixed full-screen 3-D film driven by t:
+                eye (follows the cursor) -> dive through the pupil -> fundus, vessels grow ->
+                8,192 particles morph into 1,024 feature columns -> age dial -> bias tilt that
+                flattens -> occlusion heat on the vessels -> galaxy behind the results
+components/three/particles.ts     target shapes for the particle morphs; vessels.ts: vessel tree
+components/     Hero, Manifesto (dive), Story (5 pipeline acts), Results, Explain, Demo, Science,
+                Hud (act + timecode + chapter rail), Preloader, Cursor, Tilt (3-D cards), Nav
 ```
 The fundus imagery on the site is procedurally generated (artistic), not patient data.

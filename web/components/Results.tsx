@@ -3,6 +3,7 @@
 import { animate, motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { SiteData } from "@/lib/data";
+import Tilt from "./Tilt";
 
 function CountUp({ value, decimals = 0 }: { value: number; decimals?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -28,6 +29,7 @@ function Stat({ label, value, unit, decimals = 0, sub, pending }: {
   label: string; value: number | null | undefined; unit?: string; decimals?: number; sub?: string; pending?: string;
 }) {
   return (
+    <Tilt className="rounded-3xl">
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -42,6 +44,7 @@ function Stat({ label, value, unit, decimals = 0, sub, pending }: {
       </p>
       {sub && <p className="mt-4 text-[13px] leading-relaxed text-dim">{sub}</p>}
     </motion.div>
+    </Tilt>
   );
 }
 
@@ -83,7 +86,7 @@ export default function Results({ data }: { data: SiteData }) {
   const b = data.bias;
   const total = data.dataset?.total;
   return (
-    <section id="results" className="relative mx-auto max-w-6xl px-6 py-36">
+    <section id="results" data-act="Results" className="relative mx-auto max-w-6xl px-6 py-36">
       <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.3em] text-ember">Results</p>
       <h2 className="max-w-3xl font-display text-[clamp(2.4rem,5vw,4.4rem)] leading-[1.02]">
         Measured on eyes the model <em className="ember-gradient">never saw.</em>
