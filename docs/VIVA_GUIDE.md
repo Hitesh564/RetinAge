@@ -252,7 +252,27 @@ links to future health outcomes.
 
 ---
 
-## 7. Where things are
+## 7. The live demo (show it, it is the strongest moment)
+
+Before the viva, in two terminals from the repository root:
+
+1. `.venv/Scripts/python.exe -m uvicorn api.app:app --port 8000` (wait for "Application startup complete", ~35 s)
+2. `cd web` then `npm run dev`, open http://localhost:3000, scroll to **Live demo**
+
+Drop in a photo, set age / sex / camera, press **Run the full pipeline**. The left rail lists the 13
+steps; each fills in as it finishes, and any finished step can be clicked:
+
+* seconds: quality check → 224 px input with its 196 patches → the 1,024 RETFound numbers →
+  ridge weight × feature → bias correction (the dot slides from the raw gap to the corrected gap);
+* minutes (AutoMorph on the CPU): crop → occlusion map → vessel mask → arteries vs veins →
+  optic disc → 12 biomarkers as z-scores → years of gap per biomarker + where the model looks → report.
+
+Whole run ≈ 4 minutes. Talk through Branch A while Branch B runs. The demo uses the pipeline's own
+code: on a healthy test eye it gave exactly the stored gap (−4.4 y). The occlusion grid is 7 × 7
+for speed (study: 13 × 13); say so if asked. Backup if anything fails: the contact sheet from
+`scripts/pipeline_walkthrough.py` (local only, it shows a patient photo).
+
+## 8. Where things are
 
 | Need | Location |
 |---|---|
@@ -264,7 +284,9 @@ links to future health outcomes.
 | Original spec | `docs/RETINAL_AGE_GAP_IMPLEMENTATION_SPEC.md` |
 | Plan + deviations | `docs/EXECUTION_PLAN.md` |
 | Website | `web/` (`npm run dev`) |
-| Prediction API | `api/` |
+| Live demo API | `api/` (`.venv/Scripts/python.exe -m uvicorn api.app:app --port 8000`) |
+| Segmentation images | `outputs/automorph/runs/<batch>/Results/M2/` (vessels `binary_vessel/raw_binary`, artery/vein `artery_vein/raw`, disc `optic_disc_cup/raw`); crops in `Results/M0/images` |
+| One eye, every step as images | `scripts/pipeline_walkthrough.py --image-id <id>` → `outputs/walkthrough/<id>/contact_sheet.png` |
 | Old versions | `legacy/` |
 
 Not in the repo (licence or size): the images, per-image tables, RETFound weights, embeddings,

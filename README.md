@@ -34,7 +34,7 @@ The two branches stay independent, so the explanation is not circular.
 | 7 | AutoMorph (`src.vessels.run_automorph_local`) | ✅ 1,796 images measured on the laptop CPU (~23-31 s per image): 818 healthy-train for normal ranges, all healthy-test, ~300 disease; the rest can continue later, resumable per step |
 | 8-9 | `import_automorph`, `normative_z`, `gap_linear`, `gap_xgb_shap` | ✅ 953 images / 656 patients: lower vessel density −3.05 y per SD (p_BH 0.0008), higher vein tortuosity +0.70 y per SD (p_BH 0.012); biomarkers explain CV R² 0.12 of the gap; XGBoost no better (0.06), linear kept |
 | 10 | `occlusion`, `region_enrichment`, `deletion_test` | ✅ 40 images: attribution spread over the whole retina (vessel enrichment ×0.96, disc ×0.68); deletion test faithful: important patches change the prediction 2.1× more than random (87.5% of images, p = 9e-9) |
-| 12 | `src.report.report_card`, website (`web/`), API (`api/`) | ✅ report cards (local only); scroll-driven 3-D website with the real results; API checked equal to the pipeline |
+| 12 | `src.report.report_card`, website (`web/`), API (`api/`) | ✅ report cards (local only); scroll-driven 3-D website with the real results; live demo runs the whole pipeline on an uploaded photo, step by step (segmentation, biomarkers, occlusion, report); API checked equal to the pipeline |
 | C | `finetune_retfound` (last blocks unfrozen) | future work (code + tests ready) |
 
 Results are added here only after they are produced by the code on the real data.
@@ -47,7 +47,8 @@ python -m src.data.build_master_table --check-images
 python -m src.data.make_splits
 python -m src.age_model.extract_embeddings            # ~10 h on a laptop CPU, resumable
 python -m src.run_pipeline --steps age_model automorph explain
-cd web && npm run dev                                   # website (see web/README.md)
+uvicorn api.app:app --port 8000                         # model server for the live demo (see api/README.md)
+cd web && npm run dev                                   # website at http://localhost:3000 (see web/README.md)
 ```
 Every stage writes a log with the command, config and git commit to `outputs/logs/`.
 
@@ -94,7 +95,7 @@ configs/     single YAML config (+ per-machine overrides)
 src/         pipeline packages: data, age_model, gap, analysis, vessels, explain, extras, report
 tests/       pytest suite
 web/         product website (Next.js + React Three Fiber scroll film, deploys on Vercel)
-api/         prediction API for the website's live demo (FastAPI; see api/README.md)
+api/         API for the website's live demo: the whole pipeline step by step on an uploaded photo (FastAPI; see api/README.md)
 scripts/     shell helpers (GPU server, AutoMorph)
 notebooks/   exploration only; no pipeline logic
 outputs/     tables/ and figures/ are tracked; embeddings, models and AutoMorph results are not

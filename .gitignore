@@ -60,3 +60,6 @@ outputs/figures/shap_waterfall_examples*.png
 outputs/logs/*_occlusion.log
 outputs/logs/*_deletion_test.log
 outputs/logs/*_report_card.log
+
+# step-by-step walkthrough images (patient photos)
+outputs/walkthrough/

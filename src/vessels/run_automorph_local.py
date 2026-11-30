@@ -123,6 +123,42 @@ DISC_STAGE = {"M2_disc_cup": {"AUTOMORPH_DISC_STAGE": "segment"},
 FEATURE_STEPS = ("M2_disc_centre", "M3_macular_whole", "M3_macular_zone_b", "merge_macular")
 
 
+def run_step(
+    run: Path, name: str, cwd: str | None, args: list[str], device: str, single_model: bool
+) -> None:
+    """Run one AutoMorph step on the data folder ``run`` (must contain ``images/``)."""
+    if name == "M1_skip":
+        n = copy_good_quality(run)
+        log.info("  %-18s %d M0 images -> Results/M1/Good_quality (quality model skipped)", name, n)
+        return
+    if name == "merge_macular":
+        log.info("  %-18s %s", name, merge_macular(run).name)
+        return
+    (run / "logs").mkdir(exist_ok=True)
+    script, *rest = (a.format(data=run.as_posix(), device=device) for a in args)
+    cmd = [str(VENV_PY), str(LAUNCHER), script, *rest]
+    env = {
+        **os.environ,
+        "AUTOMORPH_DATA": str(run),
+        "PYTHONPATH": ".",
+        "PYTHONIOENCODING": "utf-8",
+        # single-network mode only for the two heavy ensembles; the disc/cup ensemble
+        # (8 tiny networks) stays complete because it matters for finding the disc
+        "AUTOMORPH_SINGLE_MODEL": "1" if single_model and name in SINGLE_MODEL_STEPS else "0",
+        "CUDA_VISIBLE_DEVICES": os.environ.get("CUDA_VISIBLE_DEVICES", "0"),
+        # networks: 10 threads (the 2 slow low-power cores do not help, benchmarked);
+        # background feature steps are single-threaded anyway
+        "OMP_NUM_THREADS": "10" if name not in FEATURE_STEPS else "1",
+        **DISC_STAGE.get(name, {}),
+    }
+    with open(run / "logs" / f"{name}.log", "w", encoding="utf-8") as fh:
+        code = subprocess.call(cmd, cwd=REPO / cwd, env=env, stdout=fh, stderr=subprocess.STDOUT)
+    if code != 0:
+        raise RuntimeError(
+            f"{run.name}: step {name} failed (exit {code}); see {run / 'logs' / (name + '.log')}"
+        )
+
+
 def run_batch(cfg: Config, batch: str, device: str, until_features: bool = False) -> dict | None:
     """Run (or resume) one batch. ``until_features=True`` stops before the M3 feature steps and
     returns None; a second call finishes the batch (this is how the network and feature steps of
@@ -162,9 +198,6 @@ def run_batch(cfg: Config, batch: str, device: str, until_features: bool = False
         progress.write_text(json.dumps({"images": rel, "finished_steps": finished,
                                         "step_seconds": step_seconds}), encoding="utf-8")  # fmt: skip
 
-    env = {**os.environ, "AUTOMORPH_DATA": str(run), "PYTHONPATH": ".", "PYTHONIOENCODING": "utf-8",
-        "AUTOMORPH_SINGLE_MODEL": "1" if cfg["automorph"].get("single_model") else "0",
-           "CUDA_VISIBLE_DEVICES": os.environ.get("CUDA_VISIBLE_DEVICES", "0")}  # fmt: skip
     timing = {
         "batch": batch,
         "images": len(rel),
@@ -180,43 +213,13 @@ def run_batch(cfg: Config, batch: str, device: str, until_features: bool = False
             log.info("%s: networks done; features run alongside the next batch", batch)
             return None
         t0 = time.time()
-        if name == "M1_skip":
-            n = copy_good_quality(run)
-            log.info(
-                "  %-18s %d M0 images -> Results/M1/Good_quality (quality model skipped)", name, n
-            )
-        elif name == "merge_macular":
-            out = merge_macular(run)
-            log.info("  %-18s %s", name, out.name)
-        else:
-            script, *rest = (a.format(data=run.as_posix(), device=device) for a in args)
-            cmd = [str(VENV_PY), str(LAUNCHER), script, *rest]
-            with open(run / "logs" / f"{name}.log", "w", encoding="utf-8") as fh:
-                # single-network mode only for the two heavy ensembles; the disc/cup ensemble
-                # (8 tiny networks) stays complete because it matters for finding the disc
-                step_env = {
-                    **env,
-                    "AUTOMORPH_SINGLE_MODEL": env["AUTOMORPH_SINGLE_MODEL"]
-                    if name in SINGLE_MODEL_STEPS
-                    else "0",
-                    # networks: 10 threads (the 2 slow low-power cores do not help, benchmarked);
-                    # background feature steps are single-threaded anyway
-                    "OMP_NUM_THREADS": "10" if name not in FEATURE_STEPS else "1",
-                    **DISC_STAGE.get(name, {}),
-                }
-                code = subprocess.call(
-                    cmd, cwd=REPO / cwd, env=step_env, stdout=fh, stderr=subprocess.STDOUT
-                )
-            if code != 0:
+        run_step(run, name, cwd, args, device, bool(cfg["automorph"].get("single_model")))
+        if name == "resolution":
+            listed = len(pd.read_csv(run / "resolution_information.csv"))
+            if listed != len(rel):  # AutoMorph silently skips unlisted images
                 raise RuntimeError(
-                    f"{batch}: step {name} failed (exit {code}); see {run / 'logs' / (name + '.log')}"
+                    f"resolution_information.csv lists {listed} of {len(rel)} images"
                 )
-            if name == "resolution":
-                listed = len(pd.read_csv(run / "resolution_information.csv"))
-                if listed != len(rel):  # AutoMorph silently skips unlisted images
-                    raise RuntimeError(
-                        f"resolution_information.csv lists {listed} of {len(rel)} images"
-                    )
         dt = time.time() - t0
         log.info("  %s %-18s %.0f s", batch, name, dt)
         mark_done(name, dt)
@@ -268,6 +271,7 @@ def main(argv: list[str] | None = None) -> list[dict]:
         p.stem for p in (cfg.artefact("automorph_dir") / "batches").glob("batch_*.txt")
     )
     batches = [x for b in args.batches for x in (all_batches if b == "all" else [b])]
+
     def current_deadline() -> tuple[str | None, datetime | None]:
         # re-read before every batch, so the cut-off can be moved in config.yaml while running
         stop = args.stop_at or load_config(args.config)["automorph"].get("stop_at")
